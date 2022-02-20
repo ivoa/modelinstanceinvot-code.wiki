@@ -1,5 +1,8 @@
 # Moving the VODML parser to the AstroPy PyVo ecosystem
 
+```python
+votable = parse("votable_path")
+```
 ## Step 1
 
 Enabling Astropy to read/write mapping blocks in VOTable

@@ -1,8 +1,21 @@
 # Moving the VODML parser to the AstroPy PyVo ecosystem
 
+Being here at the standard definition level, we do not propose to implement science applications working with models.
+The target of the project is rather to figure out what a model-bases toolbox could look like.
+Not taking into account any sort of naming or packaging issue, what we would like to propose ti Pyxx users an API similar to that pseudo code: 
 ```python
 votable = parse("votable_path")
+model_view  = ModelView(votable)
+data_row = model_view.get_next_row()
+# get the model view on the current data row
+mapped_data_row = model_view.get_model_view()
+# get the Astropy sky position
+sky_position = mapped_data_row.get_sky_position()
+.....
 ```
+
+To achieve this API, there are some bottom-to-top steps we have top tackle with. 
+
 ## Step 1
 
 Enabling Astropy to read/write mapping blocks in VOTable

@@ -26,7 +26,10 @@ The purpose of this Wiki is to gather the responses to these questions
 ## Step 1
 
 The first think we need is to enable Astropy to read/write mapping blocks in VOTables
-- Agree on an API
+- Agree on an API. 
+  - An example has been developped in this [clone](https://github.com/lmichel/astropy)
+  - see the code [here](https://github.com/lmichel/astropy/tree/VODML_readout/examples/modelmapping)
+  - The API might be simplified but the basic functionalities are there.
 - How to insert that proposal in the AstroPy loop?
 - Which timescale
 
@@ -34,14 +37,14 @@ The first think we need is to enable Astropy to read/write mapping blocks in VOT
 
 Create an object able to provide a model view to data read in classical data views
 - Where is better location for such an object
-  - Astropy?
-  - PyVO?
-  - A specific package?
+  - Astropy? _I think astropy core developers will be uncomfortable having too much vo-specific functionality into astropy core TD)_
+  - **PyVO?**
+  - A specific package? **Wouldn't be visible enough + a risk of divergence with PyVO (LM)**
 
 ## Step 3
 
 Create Python classes matching the usual models (Meas, Coords, PhtDM...)
 - Where is the location for such an object
-  - Astropy?
-  - PyVO?
-  - A specific package?
+  - Astropy? same reason as above
+  - **PyVO**
+  - A specific package? same reason as above

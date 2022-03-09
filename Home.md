@@ -45,6 +45,6 @@ Create an object able to provide a model view to data read in classical data vie
 
 Create Python classes matching the usual models (Meas, Coords, PhtDM...)
 - Where is the location for such an object
-  - Astropy? same reason as above
+  - Astropy? _same reason as above_
   - **PyVO**
-  - A specific package? same reason as above
+  - A specific package? _same reason as above_

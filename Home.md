@@ -47,4 +47,5 @@ Create Python classes matching the usual models (Meas, Coords, PhtDM...)
 - Where is the location for such an object
   - Astropy? _same reason as above_
   - **PyVO**
+    - See the GAIA example [here](https://github.com/ivoa/modelinstanceinvot-code/blob/merge-syntax/python/examples/example.4.astropy.py)
   - A specific package? _same reason as above_

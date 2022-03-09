@@ -30,8 +30,9 @@ The first think we need is to enable Astropy to read/write mapping blocks in VOT
   - An example has been developped in this [clone](https://github.com/lmichel/astropy)
   - see the code [here](https://github.com/lmichel/astropy/tree/VODML_readout/examples/modelmapping)
   - The API might be simplified but the basic functionalities are there.
+  - There is an [issue](https://github.com/astropy/astropy/issues/12153) open on that subject.
 - How to insert that proposal in the AstroPy loop?
-- Which timescale
+- Which timescale?
 
 ## Step 2
 

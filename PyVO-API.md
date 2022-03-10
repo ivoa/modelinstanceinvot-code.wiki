@@ -34,9 +34,21 @@ column = resultset_dm["dataproduct_type"]
 
 ```
 
-The search result 
-mapped_models = resultset_dm.get_mapped_dmtypes()
+Here starts my proposal for the model related functions.
+- The first step is to know which models are mapped
+- We can either get he whole mapping block as an `etree` instance
 
+```python
+mapping _block = resultset_dm.get_block()
+> <dm-mapping:VODML>
+>    ...
+></dm-mapping:VODML>
+```
+- or look for mapped models
+```python
+mapped_models = resultset_dm.get_mapped_models()
+> [ Measure, Coordinates, Mango, photDM]
+```
 row = resultset_dm.next()
 row = resultset_dm.get_row_model_view()
 

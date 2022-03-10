@@ -1,6 +1,9 @@
 ## Proposal for an model-oriented API thta does not break the existing one
  
-### Regular PyVO API from [readthedoc](https://pyvo.readthedocs.io/en/latest/)
+In the following proposal, we consider working on TAP responses thus on tabular data.
+Retrieving complete instances such as `Provenance` or `Cube` is out of the scope of this section.
+
+### Regular PyVO API from [readthedocs](https://pyvo.readthedocs.io/en/latest/)
 ```python
 import pyvo as vo
 service = vo.dal.TAPService("http://dc.g-vo.org/tap")
@@ -67,18 +70,40 @@ row = resultset_dm.get_row_model_view()
 > <dm-mapping:INSTANCE dmtype= 'photdm:PhotometryCalib' .../>
 row = resultset_dm.get_row_json_model_view()
 > {@dmtype= 'meas:Position' ...}
+```
 
 - We also can ask for a specific dm-type.
 ```python
 row = resultset_dm.get_row_model_view_by_type('mango:status')
 > <dm-mapping:INSTANCE dmtype= 'mango:status' .../>
 ```
-The results are given as `etree` instance that can easily parsed with `Xpath` either by user code or by model-specific classes.
-row = resultset_dm.get_row_json_model_view()
-> {@dmtype= 'meas:Position' ...}
+Results are given as `etree` instances that can easily be parsed with `Xpath` requests either by user code or by model-specific classes.
 
-column = resultset["dataproduct_type"]
-
-for row in resultset:
-    calib_level = row["calib_level"]
+One can also ask for `GLOBALS` elements such as coordinate frames or photometric filter.
+```python
+mapped_models = resultset_dm.get_globals_dmtypes()
+> [ 'coords:SpeceFrame', 'photdm:Filter']
+row = resultset_dm.get_globals_by_type('photdm:Filter')
+> [<dm-mapping:INSTANCE dmtype='photdm:Filter''] .../>, ....]
 ```
+This operation does not tell which measure is linked with which filter. This is achieved by parsing the `Measure` instance which contains e.g. the filter reference.
+
+Usually models do not provide specific classes for each physical quantities; the latest (in `Measure` and `Mango` at least) are identified by UCDs. To deal with this, we have to provide an API based on UCDs.
+
+```python
+mapped_models = resultset_dm.get_mapped_ucds()
+> [ 'pos.eq;meta.main', 'pos.eq;meta.main', 'phot.mag']
+```python
+row = resultset_dm.get_row_model_view_by_ucd('phot.mag')
+> <dm-mapping:INSTANCE dmtype='meas:GenericMeasure' .../>
+```
+
+Requiring clients to parse model instance with XPath, though easy,  would likely dissuade people to use models.
+For the most common cases, we may provide placeholder object that facilitate working with model instances
+
+```python
+row = resultset_dm.next()
+sky_position = resultset_dm.get_ap_sky_position()
+```
+
+This must be done for the most popular packages or models (Astropy, Meas, PhotDM Mango)

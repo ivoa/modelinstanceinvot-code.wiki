@@ -28,6 +28,7 @@ service = vo.dal.TAPService("http://dc.g-vo.org/tap")
 ```
 
 Data search keeps similar, but the search methods must be overloaded to support the request of working with the model mapping.
+- We can assume that only TAP services will be able to provide annotated data. The simple services do not need annotation since the model mapping is defined by the standards.
 - The search endpoint returns an instance of a subclass of `ResultSet` (e.g. `ResultSet_DM`)enable to generate data model views.
 - `ResultSet_DM` operates all `ResultSet` functionalities plus some model specific ones dealing with models.
 - The usage of either `ResultSet_DM` or `ResultSet` is transparent for not model-aware users.

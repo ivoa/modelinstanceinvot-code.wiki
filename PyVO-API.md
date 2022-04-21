@@ -18,7 +18,7 @@ for row in resultset:
 
 ## Proposals for an API with a DM flavour
 
-### Proposal 1: Featuring the resultset object with model capacities
+### Proposal 1: Featuring the resultset object with model capabilities
 
 We assume to work with a vodml-enable Astropy package like as [this](https://github.com/lmichel/astropy/tree/VODML_readout/examples/modelmapping).
 

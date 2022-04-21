@@ -36,7 +36,7 @@ The first think we need is to enable Astropy to read/write mapping blocks in VOT
 
 ## Step 2
 
-Create an object able to provide a model view to data read in classical data views
+Create an object able to provide a model view on classical relational data views
 - Where is better location for such an object
   - Astropy? _I think astropy core developers will be uncomfortable having too much vo-specific functionality into astropy core TD)_
   - **PyVO?**
@@ -44,7 +44,7 @@ Create an object able to provide a model view to data read in classical data vie
 
 ## Step 3
 
-Create Python classes matching the usual models (Meas, Coords, PhtDM...)
+Create Python classes matching the usual models (Meas, Coords, PhotDM...)
 - Where is the location for such an object
   - Astropy? _same reason as above_
   - **PyVO**

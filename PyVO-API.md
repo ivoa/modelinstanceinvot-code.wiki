@@ -1,4 +1,4 @@
-# Proposals for an model-oriented API thta does not break the existing one
+# Proposals for an model-oriented API that does not break the existing one
  
 In the following proposal, we consider working on TAP responses thus on tabular data.
 Retrieving complete instances such as `Provenance` or `Cube` is out of the scope of this section.

@@ -49,3 +49,16 @@ print(f"spec_loc = {phot_cal.photometryFilter.spectralLocation}")
 
 This approach supposes the PyVO classes to be sync with the models. It is to noted that such classes could be generated or updated from the VO-DML model serialization.
 
+## Level 3: API specific classes:
+
+Users are used to work with object provided by their favorite framework (e.g. Astropy). In these condition, it is very useful to enable the model processor to directly generate instance of e,g, Astropy classes:
+
+```python
+row = mviewer.get_next_row() 
+# get the astropy SkyCoord object for that row
+position = mviewer.get_astropy_sky_coord()  
+```
+
+This approach ensure a great consistency between the model mapping and the end-user API. However we can loose information or consistency  if both VO and Astropy models do not match together.
+
+## Level 4: Up to you 

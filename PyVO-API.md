@@ -113,7 +113,7 @@ This must be done for the most popular packages or models (Astropy, Meas, PhotDM
 
 ### Proposal 2: Adding a model viewer isolated from the resultset
 
-All the model stuff is grouped in one package, namely _vomas_
+All the model stuff is grouped in one package, namely _vomas_ (TBC)
 
 Let's start with using the regular API
 ```python
@@ -121,7 +121,7 @@ import pyvo as vo
 service = vo.dal.TAPService("http://model.enable.org/tap")
 resultset_dm = service.search("SELECT TOP 1 * FROM ivoa.obscore", dm_mapping=True)
 ```
-After we can check that the VOTable contains annotation. Let's assume there are in the first resource.
+After we can check that the VOTable contains annotations. Let's assume they are in the first resource.
 
 ```python
 mviewer = None    

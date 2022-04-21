@@ -1,11 +1,10 @@
-## Proposal for an model-oriented API thta does not break the existing one
+# Proposals for an model-oriented API thta does not break the existing one
  
 In the following proposal, we consider working on TAP responses thus on tabular data.
 Retrieving complete instances such as `Provenance` or `Cube` is out of the scope of this section.
 
-### Regular PyVO API from [readthedocs](https://pyvo.readthedocs.io/en/latest/)
+## Regular PyVO API from [readthedocs](https://pyvo.readthedocs.io/en/latest/) (For the record)
 
-For the record:
 ```python
 import pyvo as vo
 service = vo.dal.TAPService("http://dc.g-vo.org/tap")
@@ -17,7 +16,9 @@ for row in resultset:
     calib_level = row["calib_level"]
 ```
 
-### Proposal for an API with a DM flavour
+## Proposals for an API with a DM flavour
+
+### Proposal 1: Featuring the resultset object with model capacities
 
 We assume to work with a vodml-enable Astropy package like as [this](https://github.com/lmichel/astropy/tree/VODML_readout/examples/modelmapping).
 
@@ -109,3 +110,37 @@ print(f"{sky_position.ra} {sky_position.dec}")
 ```
 
 This must be done for the most popular packages or models (Astropy, Meas, PhotDM Mango)
+
+### Proposal 2: Adding a model viewer isolated from the resultset
+
+All the model stuff is grouped in one package, namely _vomas_
+
+Let's start with using the regular API
+```python
+import pyvo as vo
+service = vo.dal.TAPService("http://model.enable.org/tap")
+resultset_dm = service.search("SELECT TOP 1 * FROM ivoa.obscore", dm_mapping=True)
+```
+After we can check that the VOTable contains annotation. Let's assume there are in the first resource.
+
+```python
+mviewer = None    
+for resource in resultset.votable.resources:
+    if resource.model_mapping is None:
+        print("no mapping block")
+        sys.exit(1)
+    mviewer = ModelViewer(resource)
+```
+
+Let's look for `coords:MJD` instances in the first row:
+
+```python
+row = None
+while mviewer.get_next_row() is not None:
+    row = mviewer.current_data_row
+    for mjd in mviewer.get_model_component_by_type("coords:MJD"):
+        XmlUtils.pretty_print(mjd)
+    break
+```
+
+With this proposal, the mapping block processor operates like a wrapper upon the regular VOtable processor.

@@ -1,13 +1,13 @@
 # VO Model class patterns
 
-Once the model viewer is able to provide a model view on table rows, we have to design the most convenient way to use these model views.
+Once the model viewer is able to provide a model view of the table rows, we have to design the most convenient way to take the best these model views.
 
-We can consider different level.
+We can consider different levels.
 
-## Level 0: Working the XML serializations of the model instance.
+## Level 0: Working with the XML serializations of the model instances.
 
-The model viewer build XML serializations of the model view by resolving references and gathering all components of that model. 
-Such serializations can be provided as such to the client:
+The model viewer build an XML serialization of the model view by resolving references and gathering all model components together. 
+XML serializations can be provided as such to the client:
 
 ```python
 row = mviewer.get_next_row()
@@ -37,7 +37,7 @@ This also supposes the user to have a good knowledge of the model.
 
 ## Level 2: Model specific classes:
 
-Let's suppose the model package has placeholder classes for the classes of the most popular models. Such classes can be design to encapsulate the XML parsing:
+Let's suppose the model package has placeholder objects for the classes of the most popular models. Such objects can be design to encapsulate the XML parsing:
 
 ```python
 row = mviewer.get_next_row()
@@ -47,11 +47,11 @@ phot_cal = PhotCal(phot_points[0])
 print(f"spec_loc = {phot_cal.photometryFilter.spectralLocation}")
 ```
 
-This approach supposes the PyVO classes to be sync with the models. It is to noted that such classes could be generated or updated from the VO-DML model serialization.
+This approach supposes the PyVO classes to be sync with the models. It is to be noted that such classes could be automatically generated or updated from the VO-DML model serialization.
 
 ## Level 3: API specific classes:
 
-Users are used to work with object provided by their favorite framework (e.g. Astropy). In these condition, it is very useful to enable the model processor to directly generate instance of e,g, Astropy classes:
+Users are used to work with object provided by their favorite framework (e.g. Astropy). In these conditions, it is very useful to enable the model processor to directly generate instances of e,g, Astropy classes:
 
 ```python
 row = mviewer.get_next_row() 

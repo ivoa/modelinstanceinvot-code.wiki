@@ -28,7 +28,24 @@ Starting from the above XML serialization we could use classes able to operate s
 row = mviewer.get_next_row()
 row_model_view = mviewer.get_model_view(resolve_ref=False)
 phot_points = mviewer.get_model_component_by_type("sed:PhotPoint")
-timescale = phot_points.get_attribute("coords:CoordinateCoordSys", 
+timescale = phot_points[0].get_attribute("coords:CoordinateCoordSys", 
                                       "coords:PhysicalCoordSys.frame", 
                                       "coords:TimeFrame.timescale").value
 ```
+
+This also supposes the user to have a good knowledge of the model. 
+
+## Level 2: Model specific classes:
+
+Let's suppose the model package has placeholder classes for the classes of the most popular models. Such classes can be design to encapsulate the XML parsing:
+
+```python
+row = mviewer.get_next_row()
+row_model_view = mviewer.get_model_view(resolve_ref=False)
+phot_points = mviewer.get_model_component_by_type("sed:PhotPoint")
+phot_cal = PhotCal(phot_points[0])
+print(f"spec_loc = {phot_cal.photometryFilter.spectralLocation}")
+```
+
+This approach supposes the PyVO classes to be sync with the models. It is to noted that such classes could be generated or updated from the VO-DML model serialization.
+

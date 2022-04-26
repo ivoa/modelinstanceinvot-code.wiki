@@ -2,8 +2,7 @@
 
 Being here at the standard definition level, we do not propose to implement science applications working with models.
 The target of the project is rather to figure out what a model-bases toolbox could look like.
-
-Not taking into account any sort of naming or packaging issue, what we may propose to Pthon users an API looking like that pseudo code: 
+Skipping any sort of naming or packaging issue, what we might propose to Python users an API looking like that pseudo code: 
 ```python
 votable = parse("votable_path")
 model_view  = ModelView(votable)
@@ -27,8 +26,8 @@ The purpose of this Wiki is to gather the responses to these questions
 
 The first think we need is to enable Astropy to read/write mapping blocks in VOTables
 - Agree on an API. 
-  - An example has been developped in this [clone](https://github.com/lmichel/astropy)
-  - see the code [here](https://github.com/lmichel/astropy/tree/VODML_readout/examples/modelmapping)
+  - an example has been developed in this Astropy [clone](https://github.com/lmichel/astropy)
+  - see a code example [here](https://github.com/lmichel/astropy/tree/VODML_readout/examples/modelmapping)
   - The API might be simplified but the basic functionalities are there.
   - There is an [issue](https://github.com/astropy/astropy/issues/12153) open on that subject.
 - How to insert that proposal in the AstroPy loop?

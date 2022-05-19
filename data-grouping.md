@@ -16,7 +16,7 @@ The access to associate data could be done by extending standard Astropy data:
 12arcsec (Circle)
 % position.associate_measures
 RadialVelocity
-ProperMotiom  
+ProperMotion  
 % position.associate_measure('RadialVelocity')
 1234km/sec
 

@@ -34,3 +34,6 @@ Next steps:
 * find examples described above
 * Work together to write (pseudo)code for the example.  
 * That should drive the next steps for implementing/defining the API
+
+Below are some pages each focused on case:
+* Vizier [proposal](vizier-proposal)

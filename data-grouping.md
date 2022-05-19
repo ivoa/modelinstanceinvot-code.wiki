@@ -8,8 +8,8 @@ This mechanism is a Mango cornerstone.
 The access to associate data could be done by extending standard Astropy data:
 
 ```python
-# Looks like getting a standard SkyCoord but is is more..
 % position = mviewer.get_astropy_sky_coord()  
+# Looks like getting a standard SkyCoord but is is more..
 % position.__class__
 <MivotSkyCoord>
 % position.error()

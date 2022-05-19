@@ -37,3 +37,4 @@ Next steps:
 
 Below are some pages each focused on case:
 * Vizier [proposal](vizier-proposal)
+* UVIS [time dependent photometry](time-dependent-photometry)

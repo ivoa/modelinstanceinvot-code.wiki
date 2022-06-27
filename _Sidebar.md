@@ -1,8 +1,9 @@
 <ul>
-  <li>Top level page
+  <li>Hack-a-Thon
     <ul>
-      <li>Sub-page</li>
-      <li>Sub-page two</li>
+      <li>Vizier [proposal](vizier-proposal)</li>
+      <li>UVIS time dependant photometry [proposal](https://github.com/ivoa/modelinstanceinvot-code/wiki/time-dependent-photometry)</li>
+      <li>Data grouping [example](data-grouping)</li>
     </ul>
 </li>
 </ul>

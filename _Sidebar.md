@@ -1,5 +1,7 @@
-- Hack-a-Thon
-
+- [home](home)
+  - [Mivot and AstropyVO](Data-Annotations-and-AstroPyVO)
+  - [PyVO](PyVO-API)
+  - [VOModel-Classes](VOModel-Classes)
 - Hack-a-Thon
   - [Contributions](hack-a-thon-contributions)
   - Vizier [proposal](vizier-proposal)

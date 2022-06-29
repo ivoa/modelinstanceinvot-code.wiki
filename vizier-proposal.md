@@ -24,7 +24,7 @@ else:
      ...
 
 # Gets the MANGO object mapping the first row (can iterate upon the whole table)
-for mango_type in self.model_viewer.get_model_component_by_type("mango:MangoObject"):
+for mango_type in model_viewer.get_model_component_by_type("mango:MangoObject"):
     mango_object = MangoObject(mango_type)
     # Print out all mapped parameters
     for mango_parameter in mango_object._parameters:

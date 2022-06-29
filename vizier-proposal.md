@@ -16,6 +16,8 @@ import pyvo as vo
 service = vo.dal.TAPService("http://model.enable.org/tap")
 # resultset_dm overrides resultset by providing access to DM annotation 
 resultset_dm = service.search("SELECT TOP 1 * FROM ivoa.obscore", dm_mapping=True)
+
+# The model viewer allows the user to navigate through a data model view.
 if resultset_dm.containsMangoInstances() is True:
     model_viewer = ModelViever(resultset_dm)
 else:

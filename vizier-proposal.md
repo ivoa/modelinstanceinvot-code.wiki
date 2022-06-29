@@ -77,4 +77,35 @@ for mango_parameter in mango_object._parameters:
 >   unitexpression: keV
 ```
 
+we can also build per-filter light curves. 
+We assume here that both time and photometric values are bind with the parameter association proposed by MANGO.
+
+```python
+# Look for the TS to be plotted
+index = 0
+ts_indices = []
+for mango_parameter in mango_object._parameters:
+    if mango_parameter.isPhotometry():
+        ts_index = {"name": mango_parameter.measure.coord.coordSys.frame.photCal
+                    "param_index": index
+                    "timestamps":[],
+                    "photpoints":[]}
+    index ++
+
+# Populated the TS data arrays
+
+for ts_index in ts_indices
+    while model_viewer.get_next_row() is not None:
+        mango_instance = model_viewer.mangoInstance()
+        phot_point = mango_instance.parameters[ts_index["param_index"]]
+        ts_index["photpoints"].append(phot_point.measure.coord.cval)
+        for ass_param in phot_point.get_associated_measure():
+            if ass_param.isTime():
+                ts_index["timestamps"].append(ass_param.measure.coord.cval)
+                break
+    model_viewer.rewind()
+```
+
+
+
 

@@ -111,7 +111,7 @@ for ts_index in ts_indices
 
 # Plot the TS
 for ts_index in ts_indices:
-   plot_or_do_anything_else(ts_index["name"], ts_index["timestamps"], ts_index["photpoints"], otheroption)
+   plot_or_do_anything_else(ts_index["name"], ts_index["timestamps"], ts_index["photpoints"], otheroptions)
 ```
 
 

@@ -101,7 +101,7 @@ for ts_index in ts_indices
         # Get the photometric point
         phot_point = mango_instance.parameters[ts_index["param_index"]]
         ts_index["photpoints"].append(phot_point.measure.coord.cval)
-        # Assumes that timestamps are mapped as measures associated with photometric points
+        # Let's assume that timestamps are mapped as measures associated with photometric points
         for ass_param in phot_point.get_associated_measure():
             if ass_param.isTime():
                 ts_index["timestamps"].append(ass_param.measure.coord.cval)

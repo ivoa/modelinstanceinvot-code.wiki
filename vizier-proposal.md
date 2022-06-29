@@ -36,3 +36,45 @@ for mango_type in model_viewer.get_model_component_by_type("mango:MangoObject"):
 
 ```
 
+We can for instance get both space frames and the photometric filters:
+
+```python
+print("\nData set space frame(s)")
+for mango_parameter in mango_object._parameters:
+    if mango_parameter.isPosition():
+        print(mango_parameter.measure.coord.coordSys.label)
+
+print("\nData set photometric filters(s)")
+for mango_parameter in mango_object._parameters:
+    if mango_parameter.isPhotometry():
+        print(mango_parameter.measure.coord.coordSys.frame.photCal.photometryFilter)
+
+> Data set space frame(s)
+> ICRS
+> 
+> Data set photometric filters(s)
+> == PhotometryFilter =====
+>   fpsidentifier: None
+>   identifier: XMM/EPIC/EB1
+>   name: XMM EPIC EB1
+>   bandname: EB1
+>   bandwidth: == Bandwidth =====
+>   ucd:instr.bandwidth;stat.fwhm
+>   start-stop:[0.2 to 0.5]
+>   extent: 0.3
+>   unitexpression: keV
+
+>   description: Soft
+>   dateValidityFrom: None
+>   dateValidityTo: None
+>   == SpectralLocation =====
+>   ucd:em.wl.effective
+>   value:0.35 keV
+>   == Bandwidth =====
+>   ucd:instr.bandwidth;stat.fwhm
+>   start-stop:[0.2 to 0.5]
+>   extent: 0.3
+>   unitexpression: keV
+```
+
+

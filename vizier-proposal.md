@@ -93,17 +93,25 @@ for mango_parameter in mango_object._parameters:
     index ++
 
 # Populated the TS data arrays
-
+# Process TS one by one (not optimized but more informative)
 for ts_index in ts_indices
+    # Iterate over the data for each TS
     while model_viewer.get_next_row() is not None:
         mango_instance = model_viewer.mangoInstance()
+        # Get the photometric point
         phot_point = mango_instance.parameters[ts_index["param_index"]]
         ts_index["photpoints"].append(phot_point.measure.coord.cval)
+        # Assumes that timestamps are mapped as measures associated with photometric points
         for ass_param in phot_point.get_associated_measure():
             if ass_param.isTime():
                 ts_index["timestamps"].append(ass_param.measure.coord.cval)
                 break
+    # rewind the data iterator for the next TS
     model_viewer.rewind()
+
+# Plot the TS
+for ts_index in ts_indices:
+   plot_or_do_anything_else(ts_index["name"], ts_index["timestamps"], ts_index["photpoints"], otheroption)
 ```
 
 

@@ -15,7 +15,7 @@ We suppose the VOTable to be annotated with Mango. Mango instances must be seen 
 import pyvo as vo
 service = vo.dal.TAPService("http://model.enable.org/tap")
 # resultset_dm overrides resultset by providing access to DM annotation 
-resultset_dm = service.search("SELECT TOP 1 * FROM ivoa.obscore", dm_mapping=True)
+resultset_dm = service.search("SELECT TOP * FROM mytable", dm_mapping=True)
 
 # The model viewer allows the user to navigate through a data model view.
 if resultset_dm.containsMangoInstances() is True:

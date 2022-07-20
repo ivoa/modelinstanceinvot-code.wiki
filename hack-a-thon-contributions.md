@@ -41,4 +41,4 @@ Below are some pages each focused on case:
 * About using [data grouping](data-grouping)
 
 Follow-up meetings:
-* 21/07/2022 [note](21_07_22)
+* 21/07/2022 [note](hack-a-thon-contributions/21_07_22)

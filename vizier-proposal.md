@@ -90,6 +90,7 @@ for mango_parameter in mango_object._parameters:
                     "param_index": index
                     "timestamps":[],
                     "photpoints":[]}
+        ts_indices.append(ts_index)
     index ++
 
 # Populated the TS data arrays

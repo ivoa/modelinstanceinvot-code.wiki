@@ -8,9 +8,14 @@
 - Check whether the table is annotated
 - ask for a position and get and _DM-enhanced_ `SkyCoord`
 
-### From the user perspective
+### From the Python perspective
 
-- The 
+- Extracting the XML block
+- for each row: building an XML model view of the row
+- building model objects from the XML view
+- building Astropy objects from the model object
+
+These different steps are under the user control.
 
 ## API Components
 

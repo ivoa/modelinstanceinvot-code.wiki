@@ -1,5 +1,17 @@
 # API Guideline
 
+## Annotation workflow
+
+### From the user perspective
+
+- Votable parsing
+- Check whether the table is annotated
+- ask for a position and get and _DM-enhanced_ `SkyCoord`
+
+### From the user perspective
+
+- The 
+
 ## API Components
 
 - **XML block extractor**: read or write mapping blocks from or out VOTables. It does not operate any processing.
@@ -16,4 +28,4 @@
 | Model classes | `pyvo.mivot.vodm` |
 | Astropy Extensions | `pyvo.mivot.astropydm` |
 
-The package names are no set for now, they are just here to show the code dpth
+Package names are no set for now, they are just here to show the code depth.

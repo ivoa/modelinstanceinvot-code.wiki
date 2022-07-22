@@ -19,10 +19,10 @@ These different steps are under the user control.
 
 ## API Components
 
-- **XML block extractor**: read or write mapping blocks from or out VOTables. It does not operate any processing.
-- **mapping explorator**: apply the mapping to a particular row and provide en points to easily identify the mapped instance
+- **XML block extractor**: read or write mapping blocks from or out VOTables. Does not operate any processing.
+- **mapping explorator**: apply the mapping to a particular row and provide endpoints to easily identify the mapped instance
 - **Model classes**: place-holder classes for the supported models (MCT/PhotDM/Mango/??)
-- **Astropy Extensions**: sub-classes of the Astropy quantities thta can be instantiated from the mapping 
+- **Astropy Extensions**: sub-classes of the Astropy quantities that can be instantiated from the mapping 
 
 ## Component location
 
@@ -39,9 +39,9 @@ Package names are no set for now, they are just here to show the code location d
 
 - All native features are kept
 - New constructor with DM related parameters
-- Getter returning the coordinate frame 
-- Getter returning the associated error 
-- Getter returning associated quantities
-- Getters returning extra meta-data (UCD, vocab...) 
+- Accessor returning the coordinate frame 
+- Accessor returning the associated error 
+- Accessor returning associated quantities
+- Accessor returning extra meta-data (UCD, vocab...) 
 
-**Implementation note**: It could be worth to extend Astropy quantities by using the [delegation](https://refactoring.guru/fr/replace-inheritance-with-delegation) design pattern instead of using inheritance. The would allow to factorize all common DM related functions in `pyvo.mivot.astropydm` class while all Astropy function  are operated by delegated functions
+**Implementation note**: It could be worth to extend Astropy quantities by using the [delegation](https://refactoring.guru/fr/replace-inheritance-with-delegation) design pattern instead of using inheritance. The would allow to factorize all common DM related functions in one `pyvo.mivot.astropydm` super class while all Astropy functions  are operated by delegated methods.

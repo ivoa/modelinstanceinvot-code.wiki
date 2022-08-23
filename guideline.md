@@ -45,3 +45,38 @@ Package names are no set for now, they are just here to show the code location d
 - Accessor returning extra meta-data (UCD, vocab...) 
 
 **Implementation note**: It could be worth to extend Astropy quantities by using the [delegation](https://refactoring.guru/fr/replace-inheritance-with-delegation) design pattern instead of using inheritance. The would allow to factorize all common DM related functions in one `pyvo.mivot.astropydm` super class while all Astropy functions  are operated by delegated methods.
+
+### Code Examples
+
+- Getting a sky `SkyCoord` instance 
+```python
+votable = parse('my_votable.xml')
+model_view = pyvo.mivot.ModelView(votable.resources[0])
+
+# get a pyvo.mivot.astropydm.SkyCoord instance
+sky_coord  = model_view.get_first_sky_coord()
+print(sky_coord.__class__)
+<class 'pyvo.mivot.astropydm.SkyCoord'>
+```
+- Using native methods or accessor
+```python
+print(f"position is {sky_coord.ra} {sky_coord.dec}")
+position is 12.34 56.76
+```  
+- Getting the semantic (mapped)
+```python
+print(sky_coord.semantic)
+<ucd="pos;meta.main", vocabulary="#star.position", description="Main position">
+```  
+
+- Getting the space frame (mapped)
+```python
+print(sky_coord.frame)
+<class 'pyvo.mivot.vodm.coords.SpaceFrame'>
+```  
+
+- Getting the error (mapped)
+```python
+print(sky_coord.error)
+<class 'pyvo.mivot.vodm.mango.CovarianceError'>
+```  

@@ -48,11 +48,13 @@ Package names are no set for now, they are just here to show the code location d
 
 ### Code Examples
 
-- Getting a sky `SkyCoord` instance 
+- Parsing the mapping block: We need a specific PyVO parsing class to keep a loose coupling with the Astropy VOTable parser. It would have been possible to extend the `Resource` class, but the mapping parsing has nothing to do the `<RESOURCE>` management. t is safer to run specific parser (or model view)   
 ```python
 votable = parse('my_votable.xml')
 model_view = pyvo.mivot.ModelView(votable.resources[0])
-
+```
+- Getting a sky `SkyCoord` instance 
+```python
 # get a pyvo.mivot.astropydm.SkyCoord instance
 sky_coord  = model_view.get_first_sky_coord()
 print(sky_coord.__class__)

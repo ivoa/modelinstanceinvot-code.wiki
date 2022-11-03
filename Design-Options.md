@@ -58,6 +58,21 @@ This approach would require the following developments
 | Mapping block parser | | X |
 | XML API based on VODML concepts  | | X |
 
+EXAMPLE
+
+```python
+# get a pyvo.mivot.astropydm.SkyCoord instance
+sky_coord  = model_view.get_first_sky_coord()
+print(sky_coord.__class__)
+<class 'astropy.coordinates.astropydm.SkyCoord'>
+# get a phot filter
+photfilter = model_view.get_instance_by_type("photdm:PhotFilter")
+print(photfilter)
+<INSTANCE dmtype="photdm:PhotFilter">
+  .....
+</INSTANCE>
+```
+
 - PRO
   - Just one module to develop
   - No model-dependent code

@@ -3,6 +3,8 @@
 - Option one: less work but might skip interesting features provided by annotated data
 - Option two: more work but more interesting features
 
+Follow the patterns exposed at the Fall 2022 [interop](https://wiki.ivoa.net/internal/IVOA/InterOpOct2022DM/2022-Mivot-LockTown6.pdf)
+
 # Global pattern
 
 The adopted guideline is to implement the model related code in PyVO as much as possible.
@@ -26,7 +28,7 @@ Some science level VO-model classes (Photometric filters, coordinate frames...) 
 The Astropy quantities can be used as such. In this case, they do not need to be extended, the logic for instantiating them from MIVOT is totally in charge of the ModelViever.
 They can have extended feature that are allowing the model mapping. In this case, the Astropy class must be extended and these sublcasses must be hosted by PyVO
 
-These 2 options are discussed below.
+The different options are discussed below.
 
 | Funtionality | AStropy | PyVO |
 | ------------ | ------- | -----|
@@ -48,7 +50,64 @@ This approach would require the following developments
 | ------------ | ------- | -----|
 | Mapping block Read/Write | X |  |
 | Mapping block parser | | X |
+| XML API based on VODML concepts  | | X |
+
+- PRO
+  - Just one module to develop
+  - No model-dependent code
+- CON 
+  - Non astropy objects all returned as XML (or JSON) elements
+  - Interesting model features such as data associations are not supported
+
+## Option 2: extended lite implementation
+
+- We do note change the Astropy Quantity classes (see the table [here](https://github.com/ivoa/modelinstanceinvot-code/wiki/21_07_22))
+- The ModelViewer looks for mapped columns that can be used to build instances of these classes et return them to the user.
+- The ModelViewer looks for mapped globals that can be used to build instances of VO models such as the photometric filters or other coordinate frames.
+- The Modeliewer is able to return any mapped components as XMM blocks that can be retrieved through a VODML based API. 
+This API would allow to extract XMM serializations of model instances by using selectors based on VODML concepts (dmtype, dmrole)
+
+This approach would require the following developments
+
+| Funtionality | AStropy | PyVO |
+| ------------ | ------- | -----|
+| Mapping block Read/Write | X |  |
+| Mapping block parser | | X |
+| XML API based on VODML concepts  | | X |
+| VO Model mock classes | | X |
+
+- PRO
+  - Reasonable development effort
+  - Mock objects implemented in the package for the most useful models (frames, provenance...)
+- CON 
+  - Model-dependent code, might be obsolete the code in case of model evolution.
+  - Non astropy objects returned as XML (or JSON) elements
+  - Interesting model features such as data associations are not supported
+
+## Option 3: model oriented pattern
 
 
+- We do extend the Astropy Quantity classes (see the table [here](https://github.com/ivoa/modelinstanceinvot-code/wiki/21_07_22)) to enable them to be connected with errors, coordinate frames or with other Quantity instance.
+- The ModelViewer looks for mapped columns that can be used to build instances of these classes et return them to the user.
+- The ModelViewer looks for mapped globals that can be used to build instances of VO models such as the photometric filters or other coordinate frames.
+- The Modeliewer is able to return any mapped components as XMM blocks that can be retrieved through a VODML based API. 
+This API would allow to extract XMM serializations of model instances by using selectors based on VODML concepts (dmtype, dmrole)
 
-## Option 2: model oriented pattern
+This approach would require the following developments
+
+| Funtionality | AStropy | PyVO |
+| ------------ | ------- | -----|
+| Mapping block Read/Write | X |  |
+| Mapping block parser | | X |
+| XML API based on VODML concepts  | | X |
+| VO Model mock classes | | X |
+| Extended Quantity classes | | X |
+
+- PRO
+  - Interesting model features such as data associations are supported
+  - Mock objects implemented in the package for the most useful models (frames, provenance...)
+- CON 
+  - Bigger development effort
+  - Model-dependent code, might be obsolete the code in case of model evolution.
+
+

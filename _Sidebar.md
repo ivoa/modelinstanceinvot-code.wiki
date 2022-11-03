@@ -7,5 +7,6 @@
   - Vizier [proposal](vizier-proposal)
   - UVIS [proposal](https://github.com/ivoa/modelinstanceinvot-code/wiki/time-dependent-photometry)
   - Data grouping [example](data-grouping)  
+- API definition
   - Follow-up [21/07/2022](21_07_22)  
   - API [Guidelines](guideline)

@@ -1,9 +1,7 @@
-# 2 Design options
+# Introduction
 
-- Option one: less work but might skip interesting features provided by annotated data
-- Option two: more work but more interesting features
-
-Follow the patterns exposed at the Fall 2022 [interop](https://wiki.ivoa.net/internal/IVOA/InterOpOct2022DM/2022-Mivot-LockTown6.pdf)
+The page expose different strategies to implement the processing of MIVOT annotations by the AStropy/PyVO code.
+The options shown here are following the growing complexity of the MIVOT use cases as exposed at the Fall 2022 [interop](https://wiki.ivoa.net/internal/IVOA/InterOpOct2022DM/2022-Mivot-LockTown6.pdf)
 
 # Global pattern
 
@@ -36,6 +34,8 @@ The different options are discussed below.
 | Mapping block parser | | X |
 | Model extension for Quantities | | X |
 | VO Model classes | | X |
+
+# Implementation options
 
 ## Option 1: lite implementation
 

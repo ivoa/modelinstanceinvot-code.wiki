@@ -35,6 +35,12 @@ The different options are discussed below.
 | Model extension for Quantities | | X |
 | VO Model classes | | X |
 
+Whatever the choosen option, the MIVOT processing will start with implementing a model viewer:
+```python
+votable = parse('my_votable.xml')
+model_view = pyvo.mivot.ModelView(votable.resources[0])
+```
+
 # Implementation options
 
 ## Option 1: lite implementation

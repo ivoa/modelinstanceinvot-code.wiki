@@ -64,7 +64,7 @@ EXAMPLE
 # get a pyvo.mivot.astropydm.SkyCoord instance
 sky_coord  = model_view.get_first_sky_coord()
 print(sky_coord.__class__)
-<class 'astropy.coordinates.astropydm.SkyCoord'>
+<class 'astropy.coordinates.SkyCoord'>
 # get a phot filter
 photfilter = model_view.get_instance_by_type("photdm:PhotFilter")
 print(photfilter)
@@ -97,6 +97,19 @@ This approach would require the following developments
 | XML API based on VODML concepts  | | X |
 | VO Model mock classes | | X |
 
+EXAMPLE
+
+```python
+# get a pyvo.mivot.astropydm.SkyCoord instance
+sky_coord  = model_view.get_first_sky_coord()
+print(sky_coord.__class__)
+<class 'astropy.coordinates.SkyCoord'>
+# get a phot filter
+photfilter = model_view.get_first_phot_filter()
+print(photfilter.__class__)
+<class 'pyvo.mivot.astropydm.SkyCoord.PhotFilter'>
+```
+
 - PRO
   - Reasonable development effort
   - Mock objects implemented in the package for the most useful models (frames, provenance...)
@@ -123,6 +136,32 @@ This approach would require the following developments
 | XML API based on VODML concepts  | | X |
 | VO Model mock classes | | X |
 | Extended Quantity classes | | X |
+
+EXAMPLE
+
+```python
+# get a pyvo.mivot.astropydm.SkyCoord instance
+# get a pyvo.mivot.astropydm.SkyCoord instance
+sky_coord  = model_view.get_first_sky_coord()
+print(sky_coord.__class__)
+<class 'pyvo.mivot.astropydm.SkyCoord'>
+
+# using native methods or getters
+print(f"position is {sky_coord.ra} {sky_coord.dec}")
+position is 12.34 56.76
+
+# getting the semantic (mapped)
+print(sky_coord.semantic)
+<ucd="pos;meta.main", vocabulary="#star.position", description="Main position">
+
+# getting the space frame (mapped)
+print(sky_coord.frame)
+<class 'pyvo.mivot.vodm.coords.SpaceFrame'>
+
+# getting the error (mapped)
+print(sky_coord.error)
+<class 'pyvo.mivot.vodm.mango.CovarianceError'>
+```
 
 - PRO
   - Interesting model features such as data associations are supported

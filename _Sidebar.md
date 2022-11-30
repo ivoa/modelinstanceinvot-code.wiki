@@ -9,5 +9,6 @@
   - Data grouping [example](data-grouping)  
 - API definition
   - Follow-up [21/07/2022](21_07_22)  
-  - Design [options](Design-Options)
   - API [Guidelines](guideline)
+  - Design [options](Design-Options)
+

@@ -1,7 +1,7 @@
 - [home](home)
   - [Mivot and AstropyVO](Data-Annotations-and-AstroPyVO)
-  - [PyVO](PyVO-API)
-  - [VOModel-Classes](VOModel-Classes)
+  - First proposals for a [PyVO API](PyVO-API)
+  - First proposals for [VOModel classes](VOModel-Classes)
 - Hack-a-Thon
   - [Contributions](hack-a-thon-contributions)
   - Vizier [proposal](vizier-proposal)
